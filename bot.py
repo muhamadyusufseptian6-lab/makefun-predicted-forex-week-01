@@ -150,6 +150,12 @@ def market_open(now: datetime) -> bool:
     if NY_CLOSE_FLATTEN + timedelta(hours=1) <= now < MARKET_REOPEN - timedelta(minutes=15):
         return False
     minutes = ny.hour * 60 + ny.minute
+    if ny.weekday() == 5:  # Saturday
+        return False
+    if ny.weekday() == 6 and minutes < 17 * 60 + 15:  # Sunday before reopen
+        return False
+    if ny.weekday() == 4 and minutes >= 17 * 60:  # Friday after cut
+        return False
     return not (16 * 60 + 55 <= minutes < 17 * 60 + 15)
 
 
