@@ -1,0 +1,4 @@
+bot-state.json
+bot-orders.log
+__pycache__/
+*.private.json
